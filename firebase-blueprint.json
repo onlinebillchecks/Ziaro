@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, AI persona customization, and account profile details for Ziarax.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owning this profile." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "handle": { "type": "string", "description": "Account handle such as @ziarax." },
+        "bio": { "type": "string", "description": "Short profile bio." },
+        "vibe": { "type": "string", "description": "Short status vibe bubble text." },
+        "theme": { "type": "string", "enum": ["light", "dark", "gold"] },
+        "modelMode": { "type": "string", "enum": ["lite", "medium", "high", "pro", "ultra"] },
+        "voiceCharId": { "type": "string", "enum": ["ziaro", "aria", "leo", "nova", "sage"] },
+        "ttsEnabled": { "type": "boolean" },
+        "autoCanvas": { "type": "boolean" },
+        "aiName": { "type": "string" },
+        "creator": { "type": "string" },
+        "userName": { "type": "string" },
+        "language": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "handle", "theme", "modelMode", "voiceCharId", "ttsEnabled", "autoCanvas", "aiName", "creator", "language", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A conversation or Task session owned by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "sessionMode": { "type": "string", "enum": ["chat", "task"] },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "sessionMode", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual user or assistant message inside a chat session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string" },
+        "steps": { "type": "array", "description": "Optional Task progress steps." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "role", "text", "createdAt", "updatedAt"]
+    },
+    "QaRule": {
+      "title": "QaRule",
+      "description": "A custom trigger-to-answer rule defined by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "trigger": { "type": "string" },
+        "answer": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "trigger", "answer", "createdAt", "updatedAt"]
+    },
+    "LibraryPrompt": {
+      "title": "LibraryPrompt",
+      "description": "A saved reusable prompt in the user's Library.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "promptText": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "promptText", "category", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile, theme, voice, and AI customization settings."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "User's conversation history metadata."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Ordered messages belonging to a specific chat session."
+    },
+    "/users/{userId}/qa_rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/QaRule" },
+      "description": "User-authored custom Q&A override rules."
+    },
+    "/users/{userId}/library_prompts/{promptId}": {
+      "schema": { "$ref": "#/entities/LibraryPrompt" },
+      "description": "User's saved prompt templates for quick reuse."
+    }
+  }
+}

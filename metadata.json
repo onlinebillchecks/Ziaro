@@ -1,0 +1,6 @@
+{
+  "name": "Ziarax",
+  "description": "AI assistant with streaming Gemini chat, Task progress tracking, live Canvas code preview, voice & camera calls, custom rules, multi-theme UI, and cloud-synced history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

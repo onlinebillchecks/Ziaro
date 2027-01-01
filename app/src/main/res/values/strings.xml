@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Ziarax</string>
+    <string name="admob_banner_unit_id" translatable="false">ca-app-pub-5423872294443331/4291574423</string>
+    <string name="admob_app_id" translatable="false">ca-app-pub-5423872294443331~3351484112</string>
+    <string name="ai_disclaimer">Ziarax is an AI and can make mistakes.</string>
+    <string name="hero_title_prefix">Ask </string>
+    <string name="hero_title_accent">Ziarax</string>
+    <string name="hero_title_suffix"> anything</string>
+    <string name="hero_subtitle">Streaming AI chat, Task progress tracking, live Canvas coding, smooth voices, and cloud-synced history.</string>
+    <string name="composer_placeholder">Message Ziarax…</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="auth_title">Ziarax Account</string>
+    <string name="auth_subtitle">Sign in to sync your chats, custom Q&amp;A rules, voice persona, and saved prompts across devices.</string>
+    <string name="auth_terms">By continuing with Google, your chats and settings are securely stored under your account and never shared.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_customize">Customize</string>
+    <string name="nav_profile">Profile</string>
+    <string name="mode_chat">Chat</string>
+    <string name="mode_task">Task</string>
+    <string name="live_call_title">Ziarax Live</string>
+</resources>
